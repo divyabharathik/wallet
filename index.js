@@ -1,29 +1,21 @@
 import express from 'express';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import accountRoutes from './routes/accounts.js';
-
 
 const app = express();
 const PORT = 8080;
-app.use(express.json())
-app.use('/account', accountRoutes);
-app.listen(
-    PORT,
-    ()=> console.log(`Its on ${PORT}`)
-);
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
-app.get('/shirt',(req,res)=>{
-    res.status(200).send({
-        mummy: 'sfsdf',
-        ssdf: "rrrrr"
-    })
+app.use(express.json());
+app.use('/account', accountRoutes);
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.get('/api/health', (_req, res) => {
+  res.status(200).json({ status: 'ok' });
 });
 
-app.post('/shirt/:id', (req, res)=>{
-    const {id}= req.params;
-    const {logo}= req.body;
-    if(!logo){
-        res.status(418).send({message: "helo no logo"});
-    }else{
-        res.send({message:"logo found "+logo+" with id "+id})
-    }
-})
+app.listen(PORT, () => {
+  console.log(`Wallet app running on ${PORT}`);
+});

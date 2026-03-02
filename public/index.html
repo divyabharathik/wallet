@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monochrome Wallet Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="top-bar">
+      <h1 id="dashboard-title">NET WORTH</h1>
+      <div class="toolbar">
+        <label for="currency-switcher">Currency</label>
+        <select id="currency-switcher" aria-label="Select currency">
+          <option value="$">USD ($)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+          <option value="¥">JPY (¥)</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="panel accounts" aria-labelledby="accounts-heading">
+        <h2 id="accounts-heading">Accounts</h2>
+        <div id="account-cards" class="cards-grid"></div>
+      </section>
+
+      <section class="panel transactions" aria-labelledby="transactions-heading">
+        <h2 id="transactions-heading">Transaction Entry</h2>
+        <div class="segmented-control" id="transaction-kind-toggle">
+          <button data-kind="income" class="active">Income</button>
+          <button data-kind="expense">Expense</button>
+          <button data-kind="transfer">Transfer</button>
+        </div>
+        <form id="transaction-form">
+          <label for="amount">Amount</label>
+          <input id="amount" name="amount" type="number" min="0" step="0.01" required />
+
+          <div id="source-field-group">
+            <label for="source-account">Account</label>
+            <select id="source-account" name="sourceAccountId"></select>
+          </div>
+
+          <div id="destination-field-group" class="hidden">
+            <label for="destination-account">To Account</label>
+            <select id="destination-account" name="destinationAccountId"></select>
+          </div>
+
+          <label for="note">Note</label>
+          <input id="note" name="note" type="text" maxlength="80" />
+          <button type="submit">Save Transaction</button>
+        </form>
+      </section>
+
+      <section class="panel analytics" aria-labelledby="analytics-heading">
+        <h2 id="analytics-heading">Analytics</h2>
+        <canvas id="analytics-chart" height="180"></canvas>
+      </section>
+    </main>
+
+    <aside id="command-palette" class="command-palette hidden" aria-modal="true" role="dialog">
+      <form id="quick-entry-form">
+        <h2>Quick Entry</h2>
+        <p>Press ESC to close</p>
+        <input id="quick-entry" placeholder="Example: expense 42 Coffee" />
+      </form>
+    </aside>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
